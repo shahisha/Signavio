@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signavio-Based Insights · HRSS Intelligent Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── VODAFONE BRAND PALETTE ── */
+
+    :root {
+
+      --vf-red:        #E60000;
+
+      --vf-red-dark:   #B30000;
+
+      --vf-red-light:  #FFE5E5;
+
+      --vf-dark:       #1A1A1A;
+
+      --vf-charcoal:   #2D2D2D;
+
+      --vf-grey-dark:  #4A4A4A;
+
+      --vf-grey-mid:   #767676;
+
+      --vf-grey-light: #F4F4F4;
+
+      --vf-silver:     #E8E8E8;
+
+      --vf-white:      #FFFFFF;
+
+      --vf-border:     rgba(0,0,0,0.09);
+
+    }
+
+    html, body {
+
+      height: 100%;
+
+      overflow: hidden;
+
+      font-family: 'DM Sans', sans-serif;
+
+      background: var(--vf-grey-light);
+
+      color: var(--vf-charcoal);
+
+    }
+
+    .shell {
+
+      display: flex;
+
+      flex-direction: column;
+
+      height: 100vh;
+
+      overflow: hidden;
+
+    }
+
+    /* Red top stripe */
+
+    .topbar { background: var(--vf-red); height: 4px; flex-shrink: 0; }
+
+    /* ── NAV ── */
+
+    nav {
+
+      background: var(--vf-dark);
+
+      display: flex;
+
+      align-items: center;
+
+      padding: 0 2rem;
+
+      height: 54px;
+
+      flex-shrink: 0;
+
+    }
+
+    .nav-brand {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      margin-right: 2rem;
+
+      flex-shrink: 0;
+
+    }
+
+    .vf-logo {
+
+      width: 26px; height: 26px;
+
+      background: var(--vf-red);
+
+      border-radius: 50%;
+
+      display: flex; align-items: center; justify-content: center;
+
+      flex-shrink: 0;
+
+    }
+
+    .vf-logo::after {
+
+      content: '';
+
+      width: 10px; height: 10px;
+
+      border: 2px solid #fff;
+
+      border-radius: 50%;
+
+      margin-top: -2px;
+
+    }
+
+    .brand-text {
+
+      font-weight: 600; font-size: 13.5px;
+
+      color: #fff; white-space: nowrap;
+
+    }
+
+    .brand-text span { color: var(--vf-red); font-weight: 300; margin: 0 4px; }
+
+    .nav-tabs { display: flex; flex: 1; }
+
+    .nav-tab {
+
+      color: rgba(255,255,255,0.5);
+
+      font-size: 13px; font-weight: 400;
+
+      padding: 0 1.1rem;
+
+      height: 54px;
+
+      display: flex; align-items: center;
+
+      cursor: pointer;
+
+      border-bottom: 3px solid transparent;
+
+      transition: color 0.2s, border-color 0.2s;
+
+      white-space: nowrap;
+
+      user-select: none;
+
+    }
+
+    .nav-tab:hover { color: rgba(255,255,255,0.85); }
+
+    .nav-tab.active { color: #fff; border-bottom-color: var(--vf-red); font-weight: 500; }
+
+    .nav-badge {
+
+      font-size: 9px; background: var(--vf-red); color: #fff;
+
+      border-radius: 3px; padding: 1px 5px;
+
+      margin-left: 6px; font-weight: 700; letter-spacing: 0.05em;
+
+    }
+
+    /* ── PAGES ── */
+
+    .pages { flex: 1; overflow: hidden; position: relative; }
+
+    .page {
+
+      position: absolute; inset: 0;
+
+      overflow: hidden;
+
+      opacity: 0; pointer-events: none;
+
+      transition: opacity 0.25s ease;
+
+      display: flex; flex-direction: column;
+
+    }
+
+    .page.active { opacity: 1; pointer-events: all; }
+
+    /* Page sub-header band */
+
+    .page-band {
+
+      background: var(--vf-white);
+
+      border-bottom: 0.5px solid var(--vf-border);
+
+      padding: 0.75rem 2rem;
+
+      flex-shrink: 0;
+
+      display: flex; align-items: baseline; gap: 1rem;
+
+    }
+
+    /* ── SHARED TYPOGRAPHY ── */
+
+    .section-label {
+
+      font-size: 10px; font-weight: 700;
+
+      letter-spacing: 0.13em; text-transform: uppercase;
+
+      color: var(--vf-red); margin-bottom: 0.3rem;
+
+    }
+
+    .section-title {
+
+      font-size: 1.2rem; font-weight: 700;
+
+      color: var(--vf-charcoal); line-height: 1.25; margin-bottom: 0;
+
+    }
+
+    .section-desc {
+
+      font-size: 12.5px; color: var(--vf-grey-mid);
+
+      line-height: 1.7; max-width: 600px;
+
+    }
+
+    /* ════════════════════════════
+
+       HOME
+
+    ════════════════════════════ */
+
+    .home-split {
+
+      display: flex; flex: 1; overflow: hidden;
+
+    }
+
+    .home-left {
+
+      width: 40%; flex-shrink: 0;
+
+      background: var(--vf-dark);
+
+      display: flex; flex-direction: column;
+
+      justify-content: center;
+
+      padding: 2.25rem 2.5rem;
+
+      position: relative; overflow: hidden;
+
+    }
+
+    .home-left::before {
+
+      content: '';
+
+      position: absolute; top: 0; left: 0;
+
+      width: 4px; height: 100%;
+
+      background: var(--vf-red);
+
+    }
+
+    .dot-grid {
+
+      position: absolute; inset: 0;
+
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+
+      background-size: 22px 22px;
+
+      pointer-events: none;
+
+    }
+
+    .eyebrow {
+
+      font-size: 10px; font-weight: 700;
+
+      letter-spacing: 0.13em; text-transform: uppercase;
+
+      color: var(--vf-red);
+
+      margin-bottom: 0.85rem; position: relative;
+
+      display: flex; align-items: center; gap: 8px;
+
+    }
+
+    .eyebrow::before {
+
+      content: ''; width: 16px; height: 2px;
+
+      background: var(--vf-red); display: inline-block;
+
+    }
+
+    .home-left h1 {
+
+      font-size: 1.85rem; font-weight: 700;
+
+      color: #fff; line-height: 1.2;
+
+      margin-bottom: 0.9rem; position: relative;
+
+    }
+
+    .home-left h1 em { color: var(--vf-red); font-style: normal; }
+
+    .hero-sub {
+
+      font-size: 13px; color: rgba(255,255,255,0.52);
+
+      line-height: 1.75; margin-bottom: 1.5rem; position: relative;
+
+    }
+
+    .btn-red {
+
+      display: inline-flex; align-items: center; gap: 8px;
+
+      background: var(--vf-red); color: #fff;
+
+      border: none; border-radius: 4px;
+
+      padding: 10px 20px; font-size: 13px; font-weight: 600;
+
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+
+      transition: background 0.2s, transform 0.15s;
+
+      position: relative; width: fit-content;
+
+    }
+
+    .btn-red:hover { background: var(--vf-red-dark); transform: translateY(-1px); }
+
+    .btn-red svg { width: 13px; height: 13px; stroke: #fff; flex-shrink: 0; }
+
+    .home-right {
+
+      flex: 1; overflow: hidden;
+
+      display: flex; flex-direction: column;
+
+      padding: 1.5rem 2rem;
+
+      gap: 1rem;
+
+    }
+
+    /* Video */
+
+    .video-block {
+
+      background: var(--vf-dark); border-radius: 7px;
+
+      height: 110px;
+
+      display: flex; flex-direction: column;
+
+      align-items: center; justify-content: center; gap: 8px;
+
+      position: relative; overflow: hidden;
+
+      cursor: pointer; flex-shrink: 0;
+
+      border: 1px solid rgba(255,255,255,0.05);
+
+    }
+
+    .video-block:hover .play-btn { border-color: var(--vf-red); background: rgba(230,0,0,0.2); transform: scale(1.07); }
+
+    .play-btn {
+
+      width: 40px; height: 40px; border-radius: 50%;
+
+      border: 1.5px solid rgba(255,255,255,0.25);
+
+      display: flex; align-items: center; justify-content: center;
+
+      background: rgba(230,0,0,0.12); position: relative;
+
+      transition: all 0.2s;
+
+    }
+
+    .play-btn::after {
+
+      content: ''; border: 6px solid transparent;
+
+      border-left: 11px solid #fff; margin-left: 3px;
+
+    }
+
+    .video-label { font-size: 11px; color: rgba(255,255,255,0.38); position: relative; }
+
+    .video-duration {
+
+      position: absolute; bottom: 9px; right: 12px;
+
+      font-size: 10px; color: rgba(255,255,255,0.3); font-weight: 600;
+
+    }
+
+    /* Problems */
+
+    .sub-label { font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--vf-red); margin-bottom: 0.4rem; }
+
+    .problems-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 7px; flex: 1;
+
+    }
+
+    .prob-card {
+
+      background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 5px; padding: 0.8rem;
+
+      border-top: 2.5px solid var(--vf-silver);
+
+      transition: border-top-color 0.2s;
+
+    }
+
+    .prob-card:hover { border-top-color: var(--vf-red); }
+
+    .prob-icon { font-size: 17px; margin-bottom: 5px; display: block; }
+
+    .prob-card h3 { font-size: 11.5px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 3px; line-height: 1.35; }
+
+    .prob-card p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.6; }
+
+    /* ════════════════════════════
+
+       WHO IS IT FOR
+
+    ════════════════════════════ */
+
+    .who-split { display: flex; flex: 1; overflow: hidden; }
+
+    .who-sidebar {
+
+      width: 30%; flex-shrink: 0;
+
+      background: var(--vf-white);
+
+      border-right: 0.5px solid var(--vf-border);
+
+      padding: 1.5rem 1.75rem;
+
+      display: flex; flex-direction: column; gap: 1.5rem;
+
+    }
+
+    .who-main {
+
+      flex: 1; padding: 1.5rem 2rem;
+
+      display: flex; flex-direction: column; overflow: hidden;
+
+    }
+
+    .personas-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 9px; flex: 1;
+
+    }
+
+    .persona-card {
+
+      background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 6px; padding: 0.9rem;
+
+      display: flex; gap: 11px; align-items: flex-start;
+
+      border-left: 3px solid var(--vf-silver);
+
+      transition: border-left-color 0.2s;
+
+    }
+
+    .persona-card:hover { border-left-color: var(--vf-red); }
+
+    .persona-avatar {
+
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+
+      display: flex; align-items: center; justify-content: center;
+
+      font-weight: 700; font-size: 12px;
+
+    }
+
+    .persona-info .role { font-size: 9.5px; color: var(--vf-red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 2px; }
+
+    .persona-info h3 { font-size: 12.5px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 4px; line-height: 1.3; }
+
+    .persona-info p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.6; }
+
+    .persona-needs { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .need-tag { font-size: 10px; background: var(--vf-red-light); color: var(--vf-red-dark); border-radius: 3px; padding: 2px 7px; font-weight: 600; }
+
+    .ind-list { display: flex; flex-direction: column; gap: 7px; margin-top: 0.4rem; }
+
+    .ind-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--vf-grey-dark); }
+
+    .ind-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--vf-red); flex-shrink: 0; }
+
+    /* ════════════════════════════
+
+       VALUE IT DELIVERS
+
+    ════════════════════════════ */
+
+    .value-split { display: flex; flex: 1; overflow: hidden; }
+
+    .value-metrics-col {
+
+      width: 30%; flex-shrink: 0;
+
+      background: var(--vf-red);
+
+      padding: 2rem 1.75rem;
+
+      display: flex; flex-direction: column; justify-content: center;
+
+      position: relative; overflow: hidden;
+
+    }
+
+    .value-metrics-col .dot-grid {
+
+      background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+
+    }
+
+    .metric-block {
+
+      padding: 1.25rem 0;
+
+      border-bottom: 0.5px solid rgba(255,255,255,0.18);
+
+      position: relative;
+
+    }
+
+    .metric-block:last-child { border-bottom: none; }
+
+    .metric-num { font-size: 2.4rem; font-weight: 700; color: #fff; display: block; line-height: 1; margin-bottom: 5px; }
+
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+
+    .value-pillars-col {
+
+      flex: 1; padding: 1.5rem 2rem;
+
+      display: flex; flex-direction: column; overflow: hidden;
+
+    }
+
+    .value-pillars {
+
+      display: grid; grid-template-columns: repeat(2, 1fr);
+
+      gap: 9px; flex: 1; margin-top: 0.5rem;
+
+    }
+
+    .pillar-card {
+
+      background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 5px; padding: 0.9rem 1rem;
+
+      border-top: 2.5px solid var(--vf-red);
+
+    }
+
+    .pillar-card h3 { font-size: 12.5px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 4px; line-height: 1.35; }
+
+    .pillar-card p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.6; }
+
+    /* ════════════════════════════
+
+       HOW IT WORKS
+
+    ════════════════════════════ */
+
+    .how-split { display: flex; flex: 1; overflow: hidden; }
+
+    .how-steps-col {
+
+      width: 48%; flex-shrink: 0;
+
+      padding: 1.5rem 2rem;
+
+      display: flex; flex-direction: column; overflow: hidden;
+
+    }
+
+    .steps-list { display: flex; flex-direction: column; flex: 1; justify-content: space-between; margin-top: 0.75rem; }
+
+    .step-row { display: flex; }
+
+    .step-col-left { width: 42px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+
+    .step-num {
+
+      width: 27px; height: 27px; border-radius: 50%;
+
+      background: var(--vf-red); color: #fff;
+
+      font-size: 11.5px; font-weight: 700;
+
+      display: flex; align-items: center; justify-content: center;
+
+      flex-shrink: 0; margin-top: 1px; z-index: 1;
+
+    }
+
+    .step-line { width: 1px; flex: 1; background: var(--vf-silver); margin-top: 4px; min-height: 10px; }
+
+    .step-content { flex: 1; padding-bottom: 1rem; }
+
+    .step-row:last-child .step-line { display: none; }
+
+    .step-row:last-child .step-content { padding-bottom: 0; }
+
+    .step-content h3 { font-size: 12.5px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 2px; margin-top: 3px; line-height: 1.35; }
+
+    .step-content p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.6; }
+
+    .step-badge { display: inline-block; font-size: 9.5px; background: var(--vf-red-light); color: var(--vf-red-dark); border-radius: 3px; padding: 1px 6px; font-weight: 700; margin-top: 3px; }
+
+    .how-right-col {
+
+      flex: 1; background: var(--vf-white);
+
+      border-left: 0.5px solid var(--vf-border);
+
+      padding: 1.5rem 2rem;
+
+      display: flex; flex-direction: column; gap: 0.85rem; overflow: hidden;
+
+    }
+
+    .arch-wrap { background: var(--vf-grey-light); border: 0.5px solid var(--vf-border); border-radius: 6px; padding: 1rem 1.25rem; }
+
+    .arch-wrap .section-label { margin-bottom: 0.65rem; }
+
+    .arch-row { display: flex; gap: 7px; align-items: center; margin-bottom: 3px; }
+
+    .arch-center { display: flex; justify-content: center; margin-bottom: 3px; }
+
+    .arch-vline { width: 1px; height: 12px; background: var(--vf-silver); }
+
+    .arch-box {
+
+      flex: 1; background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 4px; padding: 6px 10px;
+
+      font-size: 11.5px; text-align: center;
+
+      color: var(--vf-charcoal); font-weight: 500;
+
+    }
+
+    .arch-box.hl { background: var(--vf-red-light); border-color: rgba(230,0,0,0.2); color: var(--vf-red-dark); font-weight: 600; }
+
+    .arch-arrow { font-size: 11px; color: var(--vf-grey-mid); flex-shrink: 0; }
+
+    .del-wrap { border: 0.5px solid var(--vf-border); border-radius: 6px; padding: 1rem 1.25rem; flex: 1; }
+
+    .del-wrap .section-label { margin-bottom: 0.6rem; }
+
+    .del-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; }
+
+    .del-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--vf-red); flex-shrink: 0; margin-top: 5px; }
+
+    .del-item span { font-size: 12px; color: var(--vf-grey-dark); line-height: 1.5; }
+
+    /* ════════════════════════════
+
+       GET STARTED
+
+    ════════════════════════════ */
+
+    .start-split { display: flex; flex: 1; overflow: hidden; }
+
+    .start-left {
+
+      width: 36%; flex-shrink: 0;
+
+      background: var(--vf-dark);
+
+      padding: 2rem 2.25rem;
+
+      display: flex; flex-direction: column; justify-content: center;
+
+      position: relative; overflow: hidden;
+
+    }
+
+    .start-left::before {
+
+      content: ''; position: absolute; top: 0; left: 0;
+
+      width: 4px; height: 100%; background: var(--vf-red);
+
+    }
+
+    .start-left h2 { font-size: 1.55rem; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 0.8rem; position: relative; }
+
+    .start-left p { font-size: 12.5px; color: rgba(255,255,255,0.52); line-height: 1.75; margin-bottom: 1.5rem; position: relative; }
+
+    .start-right {
+
+      flex: 1; padding: 1.5rem 2rem;
+
+      display: flex; flex-direction: column; gap: 1.1rem; overflow: hidden;
+
+    }
+
+    .journey-steps {
+
+      display: grid; grid-template-columns: repeat(4, 1fr);
+
+      gap: 8px;
+
+    }
+
+    .journey-card {
+
+      background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 5px; padding: 0.85rem;
+
+      border-top: 2.5px solid var(--vf-red);
+
+    }
+
+    .step-tag { font-size: 9.5px; font-weight: 700; color: var(--vf-red); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; display: block; }
+
+    .journey-card h3 { font-size: 12px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 4px; line-height: 1.35; }
+
+    .journey-card p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.6; }
+
+    .contact-row {
+
+      display: grid; grid-template-columns: repeat(2, 1fr);
+
+      gap: 8px; flex: 1;
+
+    }
+
+    .contact-card {
+
+      background: var(--vf-white);
+
+      border: 0.5px solid var(--vf-border);
+
+      border-radius: 5px; padding: 0.9rem 1rem;
+
+      display: flex; align-items: flex-start; gap: 11px;
+
+      transition: box-shadow 0.2s;
+
+    }
+
+    .contact-card:hover { box-shadow: 0 2px 10px rgba(230,0,0,0.07); }
+
+    .contact-icon {
+
+      width: 34px; height: 34px; border-radius: 5px;
+
+      background: var(--vf-red-light);
+
+      display: flex; align-items: center; justify-content: center;
+
+      flex-shrink: 0; font-size: 15px;
+
+    }
+
+    .contact-card h3 { font-size: 12.5px; font-weight: 600; color: var(--vf-charcoal); margin-bottom: 3px; }
+
+    .contact-card p { font-size: 11px; color: var(--vf-grey-mid); line-height: 1.55; }
+
+    .contact-link { font-size: 11.5px; color: var(--vf-red); font-weight: 600; margin-top: 5px; display: inline-block; cursor: pointer; text-decoration: none; }
+
+    .contact-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topbar"></div>
+<!-- NAV -->
+<nav>
+<div class="nav-brand">
+<div class="vf-logo"></div>
+<div class="brand-text">HRSS <span>|</span> Intelligent Solutions</div>
+</div>
+<div class="nav-tabs">
+<div class="nav-tab active" onclick="show('home')">Overview</div>
+<div class="nav-tab" onclick="show('who')">Who Is It For</div>
+<div class="nav-tab" onclick="show('value')">Value It Delivers</div>
+<div class="nav-tab" onclick="show('how')">How It Works</div>
+<div class="nav-tab" onclick="show('start')">Get Started <span class="nav-badge">NEW</span></div>
+</div>
+</nav>
+<div class="pages">
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+<div class="home-split">
+<div class="home-left">
+<div class="dot-grid"></div>
+<div class="eyebrow">Intelligent Solutions · Service Catalog</div>
+<h1>Process intelligence,<br><em>built for your business</em></h1>
+<p class="hero-sub">Signavio-based insights transforms how your organisation understands, measures, and improves its end-to-end processes — turning raw data into decisions that drive real change.</p>
+<button class="btn-red" onclick="show('start')">
+<svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+            Get started
+</button>
+</div>
+<div class="home-right">
+<div>
+<div class="sub-label">Explainer video</div>
+<div class="video-block">
+<div class="dot-grid"></div>
+<div class="play-btn"></div>
+<div class="video-label">Introduction to Signavio-based Insights · 3 min</div>
+<div class="video-duration">3:12</div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+<div class="sub-label">Business problems we solve</div>
+<div class="problems-grid">
+<div class="prob-card"><span class="prob-icon">🔍</span><h3>Process blind spots</h3><p>Teams lack visibility into how work flows across systems — workarounds stay invisible until they cause failures.</p></div>
+<div class="prob-card"><span class="prob-icon">⏱</span><h3>SLA &amp; throughput failures</h3><p>No reliable way to pinpoint where delays accumulate or which variants consistently breach service levels.</p></div>
+<div class="prob-card"><span class="prob-icon">📊</span><h3>Improvement without evidence</h3><p>Transformation initiatives can't be prioritised without baseline data and a shared view of current-state performance.</p></div>
+<div class="prob-card"><span class="prob-icon">🔄</span><h3>Compliance &amp; deviation risk</h3><p>Process deviations from standard procedures go undetected, creating audit exposure and inconsistent outcomes.</p></div>
+<div class="prob-card"><span class="prob-icon">💬</span><h3>Fragmented stakeholder views</h3><p>Process owners, IT and business leaders each hold a different picture — alignment is slow and based on opinion.</p></div>
+<div class="prob-card"><span class="prob-icon">🎯</span><h3>Automation readiness gaps</h3><p>Organisations invest in automation without knowing which processes are stable enough to yield measurable ROI.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══ WHO IS IT FOR ══ -->
+<div class="page" id="page-who">
+<div class="page-band">
+<div class="section-label">Who is it for</div>
+<div class="section-title">Built for those who own outcomes</div>
+</div>
+<div class="who-split">
+<div class="who-sidebar">
+<div>
+<div class="section-label">About this service</div>
+<p style="font-size:12px;color:var(--vf-grey-mid);line-height:1.7;margin-top:0.4rem;">Designed for teams responsible for process performance, operational efficiency, or transformation — regardless of technical background.</p>
+</div>
+<div>
+<div class="section-label">Industries supported</div>
+<div class="ind-list">
+<div class="ind-item"><div class="ind-dot"></div>Financial Services</div>
+<div class="ind-item"><div class="ind-dot"></div>Healthcare &amp; Life Sciences</div>
+<div class="ind-item"><div class="ind-dot"></div>Manufacturing</div>
+<div class="ind-item"><div class="ind-dot"></div>Retail &amp; Consumer Goods</div>
+<div class="ind-item"><div class="ind-dot"></div>Public Sector</div>
+<div class="ind-item"><div class="ind-dot"></div>Energy &amp; Utilities</div>
+<div class="ind-item"><div class="ind-dot"></div>Professional Services</div>
+</div>
+</div>
+</div>
+<div class="who-main">
+<div class="personas-grid">
+<div class="persona-card">
+<div class="persona-avatar" style="background:#FFE5E5;color:#B30000;">PO</div>
+<div class="persona-info">
+<div class="role">Process Owner</div>
+<h3>Process &amp; operations leaders</h3>
+<p>You own an end-to-end process such as Purchase-to-Pay or Order-to-Cash and need a factual baseline to drive improvement discussions with leadership.</p>
+<div class="persona-needs">
+<span class="need-tag">Bottleneck detection</span>
+<span class="need-tag">Variant analysis</span>
+<span class="need-tag">SLA reporting</span>
+</div>
+</div>
+</div>
+<div class="persona-card">
+<div class="persona-avatar" style="background:#E6F1FB;color:#185FA5;">TL</div>
+<div class="persona-info">
+<div class="role">Transformation Lead</div>
+<h3>Change &amp; transformation managers</h3>
+<p>You're leading a transformation programme and need evidence to decide where to focus, and data to demonstrate impact once change has been delivered.</p>
+<div class="persona-needs">
+<span class="need-tag">Before/after comparison</span>
+<span class="need-tag">Prioritisation data</span>
+</div>
+</div>
+</div>
+<div class="persona-card">
+<div class="persona-avatar" style="background:#FAEEDA;color:#854F0B;">BH</div>
+<div class="persona-info">
+<div class="role">Business Head</div>
+<h3>Senior business stakeholders</h3>
+<p>You need a reliable, auditable source of truth about how your business unit's processes perform — without requiring you to learn a new tool.</p>
+<div class="persona-needs">
+<span class="need-tag">Executive summaries</span>
+<span class="need-tag">Trend dashboards</span>
+</div>
+</div>
+</div>
+<div class="persona-card">
+<div class="persona-avatar" style="background:#EEEDFE;color:#3C3489;">EA</div>
+<div class="persona-info">
+<div class="role">Enterprise Architect</div>
+<h3>IT &amp; enterprise architecture teams</h3>
+<p>You're evaluating where automation or system changes should be introduced and need process mining data to make the internal business case with confidence.</p>
+<div class="persona-needs">
+<span class="need-tag">Automation readiness</span>
+<span class="need-tag">System touchpoint maps</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══ VALUE IT DELIVERS ══ -->
+<div class="page" id="page-value">
+<div class="page-band">
+<div class="section-label">Value it delivers</div>
+<div class="section-title">From insight to impact</div>
+</div>
+<div class="value-split">
+<div class="value-metrics-col">
+<div class="dot-grid"></div>
+<div class="metric-block">
+<span class="metric-num">3×</span>
+<div class="metric-label">Faster identification of process deviations vs. manual review</div>
+</div>
+<div class="metric-block">
+<span class="metric-num">60%</span>
+<div class="metric-label">Reduction in time spent gathering process data for transformation projects</div>
+</div>
+<div class="metric-block">
+<span class="metric-num">100%</span>
+<div class="metric-label">Evidence-based decisions — no assumptions driving improvement agendas</div>
+</div>
+</div>
+<div class="value-pillars-col">
+<div class="section-label">Core value pillars</div>
+<div class="value-pillars">
+<div class="pillar-card"><h3>Visibility you never had before</h3><p>See your processes as they actually execute — not as they were modelled. Understand every variant, exception, and where time and effort are being lost.</p></div>
+<div class="pillar-card"><h3>Prioritise the right improvements</h3><p>Rank opportunities by frequency, cost impact and feasibility — so effort goes where return is highest, not where noise is loudest.</p></div>
+<div class="pillar-card"><h3>Reduce compliance exposure</h3><p>Automatically detect where processes deviate from defined standards and create an audit trail demonstrating conformance across your SAP landscape.</p></div>
+<div class="pillar-card"><h3>Accelerate automation ROI</h3><p>Identify high-volume, stable process paths for automation — and avoid investing in processes that are too complex or variable to automate well.</p></div>
+<div class="pillar-card"><h3>Shared language for change</h3><p>Give business and IT a common, fact-based reference — shortening alignment cycles and reducing risk on every transformation initiative.</p></div>
+<div class="pillar-card"><h3>Measurable transformation outcomes</h3><p>Establish a baseline before any initiative begins, measure change precisely, and demonstrate its value in language that matters to leadership.</p></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══ HOW IT WORKS ══ -->
+<div class="page" id="page-how">
+<div class="page-band">
+<div class="section-label">How it works</div>
+<div class="section-title">Six steps from data to decision</div>
+</div>
+<div class="how-split">
+<div class="how-steps-col">
+<p style="font-size:12px;color:var(--vf-grey-mid);line-height:1.7;">Structured, low-disruption delivery — usable outputs in four to six weeks of engagement start.</p>
+<div class="steps-list">
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">1</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Scoping &amp; process selection</h3><p>Identify which process to analyse first based on strategic priority and data availability.</p><span class="step-badge">Week 1</span></div>
+</div>
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">2</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Data extraction &amp; preparation</h3><p>Event log data extracted from SAP or connected systems — no manual data entry required.</p><span class="step-badge">Week 1–2</span></div>
+</div>
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">3</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Process mining &amp; discovery</h3><p>Signavio reconstructs your actual process, revealing all paths, frequencies, durations, and deviations.</p><span class="step-badge">Week 2–3</span></div>
+</div>
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">4</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Insight analysis &amp; interpretation</h3><p>Our analysts layer business context onto mining output — identifying root causes of bottlenecks and compliance gaps.</p><span class="step-badge">Week 3–4</span></div>
+</div>
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">5</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Insight delivery &amp; socialisation</h3><p>Findings packaged as reports and dashboards, walked through with your stakeholders in a facilitated session.</p><span class="step-badge">Week 4–5</span></div>
+</div>
+<div class="step-row">
+<div class="step-col-left"><div class="step-num">6</div><div class="step-line"></div></div>
+<div class="step-content"><h3>Handover &amp; next steps</h3><p>Documented baseline, ranked improvement opportunities, and a clear path for the next engagement phase.</p><span class="step-badge">Week 5–6</span></div>
+</div>
+</div>
+</div>
+<div class="how-right-col">
+<div class="arch-wrap">
+<div class="section-label">Technology stack</div>
+<div class="arch-row">
+<div class="arch-box">SAP ERP / S/4HANA</div>
+<div class="arch-arrow">→</div>
+<div class="arch-box">Event log extraction</div>
+</div>
+<div class="arch-center"><div class="arch-vline"></div></div>
+<div class="arch-row"><div class="arch-box hl">SAP Signavio Process Intelligence</div></div>
+<div class="arch-center"><div class="arch-vline"></div></div>
+<div class="arch-row">
+<div class="arch-box">Process maps</div>
+<div class="arch-arrow">+</div>
+<div class="arch-box">KPI dashboards</div>
+</div>
+<div class="arch-center"><div class="arch-vline"></div></div>
+<div class="arch-row"><div class="arch-box hl">Insight reports &amp; recommendations</div></div>
+</div>
+<div class="del-wrap">
+<div class="section-label">What you receive</div>
+<div class="del-item"><div class="del-dot"></div><span>As-is process map with frequency and duration data per path</span></div>
+<div class="del-item"><div class="del-dot"></div><span>Bottleneck and root-cause analysis report</span></div>
+<div class="del-item"><div class="del-dot"></div><span>Conformance check results against your target process model</span></div>
+<div class="del-item"><div class="del-dot"></div><span>Prioritised list of improvement and automation opportunities</span></div>
+<div class="del-item"><div class="del-dot"></div><span>Executive summary deck ready for leadership presentation</span></div>
+<div class="del-item"><div class="del-dot"></div><span>Live Signavio dashboard access for the duration of the engagement</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- ══ GET STARTED ══ -->
+<div class="page" id="page-start">
+<div class="page-band">
+<div class="section-label">Get started</div>
+<div class="section-title">Your first insight in six weeks</div>
+</div>
+<div class="start-split">
+<div class="start-left">
+<div class="dot-grid"></div>
+<div class="eyebrow" style="position:relative;">Ready to begin?</div>
+<h2>See your processes clearly — for the first time</h2>
+<p>Our team runs a no-commitment scoping call to assess data availability, define scope, and confirm the right process to analyse. Most engagements start within two weeks of approval.</p>
+<button class="btn-red" style="position:relative;" onclick="alert('Submit request via HRSS portal')">Submit a request →</button>
+</div>
+<div class="start-right">
+<div>
+<div class="section-label" style="margin-bottom:0.45rem;">Your onboarding journey</div>
+<div class="journey-steps">
+<div class="journey-card"><span class="step-tag">Step 01</span><h3>Submit a request</h3><p>Raise a service request via the HRSS portal or contact your Intelligent Solutions representative directly.</p></div>
+<div class="journey-card"><span class="step-tag">Step 02</span><h3>Scoping call</h3><p>A 60-minute session to align on process scope, data sources, and success criteria for the engagement.</p></div>
+<div class="journey-card"><span class="step-tag">Step 03</span><h3>Data access approval</h3><p>We coordinate with your IT and data governance teams to obtain the necessary event log permissions.</p></div>
+<div class="journey-card"><span class="step-tag">Step 04</span><h3>Delivery &amp; handover</h3><p>Insight reports delivered in four to six weeks. A stakeholder readout session is included.</p></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;">
+<div class="section-label" style="margin-bottom:0.45rem;">Contact &amp; support</div>
+<div class="contact-row">
+<div class="contact-card">
+<div class="contact-icon">📧</div>
+<div><h3>Request this service</h3><p>Raise a ticket to initiate a scoping conversation with the Intelligent Solutions team.</p><a class="contact-link" href="#">Submit a service request →</a></div>
+</div>
+<div class="contact-card">
+<div class="contact-icon">📖</div>
+<div><h3>Read the documentation</h3><p>Access data requirements, FAQs, and technical prerequisites in the HRSS knowledge base.</p><a class="contact-link" href="#">Open knowledge base →</a></div>
+</div>
+<div class="contact-card">
+<div class="contact-icon">🗓</div>
+<div><h3>Book a demo</h3><p>See a live walkthrough of Signavio process intelligence outputs from a real engagement.</p><a class="contact-link" href="#">Schedule a session →</a></div>
+</div>
+<div class="contact-card">
+<div class="contact-icon">💬</div>
+<div><h3>Talk to the team</h3><p>Not sure this service fits your situation? Our team can assess fit quickly and clearly.</p><a class="contact-link" href="#">Get in touch →</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /pages -->
+</div><!-- /shell -->
+<script>
+
+  const pageMap = { home: 0, who: 1, value: 2, how: 3, start: 4 };
+
+  function show(id) {
+
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+    document.getElementById('page-' + id).classList.add('active');
+
+    document.querySelectorAll('.nav-tab')[pageMap[id]].classList.add('active');
+
+  }
+</script>
+</body>
+</html>
+ 
